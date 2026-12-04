@@ -24,6 +24,9 @@ jobs:
     name: Deploy ${{ inputs.environment }} image to infra
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    concurrency:
+      group: infra-deploy
+      cancel-in-progress: false
     permissions:
       contents: read
     steps:
