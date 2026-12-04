@@ -29,6 +29,7 @@ jobs:
   deploy:
     name: Deploy NAM OAuth Client Validator to infra
     needs: build-publish
+    if: inputs.environment == 'prod'
     uses: ./.github/workflows/.cluster-deploy.yaml
     secrets: inherit
     with:
