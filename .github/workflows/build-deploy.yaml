@@ -20,7 +20,6 @@ jobs:
   build-publish:
     name: Build and publish NAM OAuth Client Validator
     uses: ./.github/workflows/.build-publish-docker.yaml
-    secrets: inherit
     with:
       image_name: ${{ github.repository }}
       context: .
@@ -31,7 +30,8 @@ jobs:
     needs: build-publish
     if: inputs.environment == 'prod'
     uses: ./.github/workflows/.cluster-deploy.yaml
-    secrets: inherit
+    secrets:
+      AKS_INFRA_FINT_GITHUB: ${{ secrets.AKS_INFRA_FINT_GITHUB }}
     with:
       environment: ${{ inputs.environment }}
       image-tags: ${{ needs.build-publish.outputs.image_tags }}
