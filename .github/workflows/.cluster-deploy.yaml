@@ -41,7 +41,7 @@ jobs:
           kustomizationPath: kustomize/base
 
       - name: Azure login
-        uses: azure/login@v3.1.0
+        uses: azure/login@v3.1.1
         with:
           creds: ${{ secrets.AKS_INFRA_FINT_GITHUB }}
 
